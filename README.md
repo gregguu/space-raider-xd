@@ -1,108 +1,117 @@
-# Final Project
+# Space Raider XD
 
--   [ ] Read the [project requirements](https://vikramsinghmtl.github.io/420-5P6-Game-Programming/project/requirements).
--   [ ] Replace the sample proposal below with the one for your game idea.
--   [ ] Get the proposal greenlit by Vik.
--   [ ] Place any assets in `assets/` and remember to update `src/config.json`.
--   [ ] Decide on a height and width inside `src/globals.js`. The height and width will most likely be determined based on the size of the assets you find.
--   [ ] Start building the individual components of your game, constantly referring to the proposal you wrote to keep yourself on track.
--   [ ] Good luck, you got this!
+A top-down boss fighter that runs in your browser. Dodge a giant mech's lasers and homing missiles, shoot asteroids for power-ups, and see how many bosses you can beat in a row.
 
----
+**[Play it in your browser](https://gregguu.github.io/space-raider-xd/)** (no install, works with a keyboard)
 
-# SPACE RAIDER XD
+![The MechTitan boss firing a laser barrage at the player's ship](assets/images/screenshots/boss-laser-barrage.png)
 
-## ✒️ Description
+## Why we made it
 
-Our game is a roguelike top-down shooter, where you control a spaceship and fight bosses. You control a small space ship, which you can move on the screen with wasd, while it shoots automatically.
+Space Raider XD was the final project for **Game Programming (420-5P6) at John Abbott College**, fall 2025. The brief was to design and build a complete game from a written proposal, using the course's small JavaScript canvas framework instead of a game engine.
 
-The boss has a healthbar on the top of the screen, and the player has a healthbar in a bottom corner.
+For players, it's a quick, replayable challenge you can open in a browser tab and play in a couple of minutes. For us, it was practice at structuring a game that has a lot going on at once: a boss with several attacks, projectiles, asteroids, power-ups and a save system, all driven by state machines.
 
-The bosses you face have lots of health and unique attacks and abilities for attacking the player. The bosses stay on the top of the screen, in most cases.
+## How to play
 
-Only one boss will be implemented, the MechTitan, which can use:
-- Laser Barrage, where it fires a bunch of projectiles of the player for a duration, with a spread
-- Missile Swarm, where it fires 5 missiles that home in on the player and explode after a while
-- Shield Bash, where it becomes invincible, dashes forward, comes back to the top of the screen and stops being invincible
+| Action | Keys |
+| --- | --- |
+| Move | `W` `A` `S` `D` |
+| Shoot | Automatic |
+| Menu | `W`/`S` or arrow keys, `Enter` or `Space` to confirm |
+| Save mid-fight | `H` |
 
-While you fight the bosses, asteroids spawn on the screen, which can be destroyed by shooting them. Destroyed asteroids drop temporary power-ups.
+The boss, the **MechTitan**, follows you along the top of the screen and switches between three attacks:
 
-The possible power-ups are:
-- Rapid Fire, which increases the rate of fire of your weapon
-- Triple Shot, which make your weapon fire 3 projectiles in a small spread instead of 1
-- Shield, which makes your ship invincible
-- Speed Boost, which makes your ship move faster
-- Screen Clear, which clears all projectiles from the screen
+- **Laser barrage**: a stream of lasers aimed at you, with spread.
+- **Missile swarm**: five homing missiles that explode on contact or after a few seconds.
+- **Shield bash**: the boss turns invincible, charges down the screen and slowly pulls back.
 
-When a boss is defeated, there's a small intermission delay, then the next boss spawns
+Asteroids drift through the fight. Shoot one and it drops a power-up that lasts a few seconds:
 
-For now, you fight increasing numbers of the same boss at a time (first one, then two at a time, etc.)
+| Power-up | Effect |
+| --- | --- |
+| Rapid fire | Shoot faster |
+| Triple shot | Fire three bullets in a spread |
+| Shield | Become invincible |
+| Speed boost | Move faster |
+| Screen clear | Wipe every projectile off the screen |
 
-## 📃 Requirements
+Beat the boss and the next round sends more of them at once. Your score is the number of bosses you defeat without dying, and your high score is saved between sessions.
 
-1. The user can move the ship with WASD.
-2. The user ship fires automatically.
-3. The user ship can pick up power-ups.
-4. The user ship gets effects from picked up power-ups.
-5. The user ship can get hit by asteroids, boss and boss attacks, which reduces it's health.
-6. When the user ship health hits 0, it explodes.
-7. The asteroids can be destroyed by player bullets.
-8. When destroyed, the asteroids drop a power-up.
-9. Power-ups disappear if they are not quickly picked up.
-10. Power-up effects disappear after a certain time.
-11. Boss position is locked on the y-axis (unless special attacks)
-12. Boss follows player on the x-axis
-13. Boss uses various special attacks, such as laser barrage, missile swarm and shield bash.
-14. Laser barrage fires a stream of lasers at the player ship, with spread
-15. Missile swarm fires a bunch of homing projectiles that explode after a set amount of time or on contact with the player ship.
-16. Shield bash makes the boss invincible, fly down quickly, retreat slowly and stop being invincible.
-17. The boss takes damage if hit by player projectiles (unless special attacks)
-18. The boss explodes when it's health reaches 0.
-19. If the boss dies, the victory screen is displayed.
-20. If the player dies, the game over screen is displayed.
-21. After the victory screen, another boss battle is initiated.
-22. After the game over screen, the player is returned to the menu screen.
-23. The number of bosses killed without dying is stored as score.
-24. The high score is stored.
+## Team and my role
 
-### 🤖 State Diagram
+Built by a team of two:
 
-![State Diagram](./assets/images/StateDiagram.png)
+- **Gregory Guzman** ([@gregguu](https://github.com/gregguu))
+- **Vladyslav Ponomarchuk** ([@ponomarchuk-vladyslav](https://github.com/ponomarchuk-vladyslav))
 
-### 🗺️ Class Diagram
+My parts of the game:
 
-![Class Diagram](./assets/images/ClassDiagramZoom.png)
+- The **player** ship and its state machine (idle, moving, buffed, invincible, dead)
+- **Power-ups**: their full lifecycle (spawning, active, blinking before they vanish, collected, expired) and the effects they apply
+- **Asteroids** with random sizes, floating and breaking states, and power-up drops
+- The **save and load system**: `H` saves the player, bosses, asteroids, power-ups and score to `localStorage`, and the menu offers **Continue** when a save exists
+- The **victory and game over screens**, fonts and the persistent high score
+- The base `Entity` class and the shared enums
 
-### 🧵 Wireframes
+## How it's built
 
-![Title Screen](./assets/images/wireframes/TitleScreen.png)
+- **No engine.** Plain JavaScript ES modules drawing on an HTML5 canvas, using the course's framework in `lib/` (game loop, input, timers, image, font and sound loading).
+- **State machines everywhere.** The game moves between title, menu, play, victory and game over states (`src/states/game/`), and the player, boss, asteroids and power-ups each have their own states.
+- **Factories** (`src/services/GameFactory.js`, `ProjectileFactory.js`) create game objects, which is also how a save file rebuilds the exact fight it came from (`src/services/SaveManager.js`).
+- **Data-driven assets.** Images, fonts and sounds are declared in `src/config.json` and loaded at startup.
 
-A nice introduction for the player.
+```
+src/
+├── entities/     Player, boss, asteroids, power-ups, projectiles
+├── states/       Game, player, boss, asteroid and power-up states
+├── services/     Factories, save manager, health display
+├── enums/        Shared names and constants
+├── config.json   Asset list
+└── main.js       Entry point
+```
 
-![Menu Screen](./assets/images/wireframes/MenuScreen.png)
+### Design documents
 
--   _High Score_ shows you how many bosses you managed to kill in a row before dying.
--   _Resume_ loads your most recent save, so you can continue your fight.
--   _Battle_ starts a new battle from the beginning.
+The project started from a proposal with a state diagram, a class diagram and wireframes:
 
-![Game Screen](./assets/images/wireframes/GameScreen.png)
+| State diagram | Class diagram |
+| --- | --- |
+| ![State diagram](assets/images/StateDiagram.png) | ![Class diagram](assets/images/ClassDiagramZoom.png) |
 
-The game screen, the heart of the project. Health bar on top for boss, on bottom for player. In the left bottom corner are the power-ups. The power-up duration left will be displayed with a bar inside it (think vertical health bar).
+<details>
+<summary>Wireframes</summary>
 
-![Victory Screen](./assets/images/wireframes/VictoryScreen.png)
+![Title screen wireframe](assets/images/wireframes/TitleScreen.png)
+![Menu screen wireframe](assets/images/wireframes/MenuScreen.png)
+![Game screen wireframe](assets/images/wireframes/GameScreen.png)
+![Victory screen wireframe](assets/images/wireframes/VictoryScreen.png)
+![Game over screen wireframe](assets/images/wireframes/GameOverScreen.png)
 
-Your goal is to get to this screen. Serves as a short intermission before the next boss.
+</details>
 
-![Victory Screen](./assets/images/wireframes/GameOverScreen.png)
+## Run it locally
 
-Try to avoid this screen.
+The game loads its assets with `fetch`, so it needs to be served over HTTP rather than opened as a file.
 
-### 🎨 Assets
+```bash
+git clone https://github.com/gregguu/space-raider-xd.git
+cd space-raider-xd
+npx serve .            # or: python -m http.server 8000
+```
 
-We used [app.diagrams.net](https://app.diagrams.net/) to state and class diagrams.
+Then open the address it prints (for example `http://localhost:3000`) and press `Space` on the title screen.
 
-We also used [Krita](https://krita.org/en/) for wireframes
+## Bugs worth remembering
 
-#### 🖼️ Images
+- **The sinking boss.** After loading a save, the boss slowly drifted down the screen. The loader used `||` to fill in missing values, which also replaced valid positions of `0`. The fix was to fill in a value only when it's actually missing.
+- **The placeholder sprite.** One power-up showed a default letter instead of its image because two files used different names for the same sprite. Unifying the names fixed it.
 
--   Ship, boss, asteroids, projectiles and background are taken from [Starsector](https://fractalsoftworks.com/)
+## Credits
+
+- Ship, boss, asteroid and background art, and several sound effects, come from [Starsector](https://fractalsoftworks.com/) by Fractal Softworks and are used for this non-commercial school project.
+- Diagrams were made with [diagrams.net](https://app.diagrams.net/) and wireframes with [Krita](https://krita.org/).
+- Built on the canvas framework from Vikram Singh's Game Programming course at John Abbott College.
+
+This repository is a copy of our original class repository, kept under my account for my portfolio. See more of my work at **[gregguu.github.io](https://gregguu.github.io)**.
