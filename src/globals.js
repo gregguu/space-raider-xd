@@ -15,8 +15,11 @@ export const CANVAS_WIDTH = 480;
 export const CANVAS_HEIGHT = 320;
 
 const resizeCanvas = () => {
+	// Leave room for the "Back to portfolio" bar at the top of the page
+	const bar = document.querySelector('.topbar');
+	const barHeight = bar ? bar.offsetHeight : 0;
 	const scaleX = window.innerWidth / CANVAS_WIDTH;
-	const scaleY = window.innerHeight / CANVAS_HEIGHT;
+	const scaleY = (window.innerHeight - barHeight) / CANVAS_HEIGHT;
 	const scale = Math.min(scaleX, scaleY); // Maintain aspect ratio
 
 	canvas.style.width = `${CANVAS_WIDTH * scale}px`;

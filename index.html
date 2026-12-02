@@ -17,7 +17,64 @@
 				align-items: center;
 				height: 100vh;
 				margin: 0;
+				padding-top: 40px; /* room for the bar on top */
 				background-color: #121212;
+			}
+
+			/* Thin bar with a way back to my portfolio. The game scales to
+			   the space under it (see resizeCanvas in globals.js). */
+			@font-face {
+				font-family: 'Press Start 2P';
+				src: url('./assets/fonts/PressStart2P-Regular.ttf');
+				font-display: swap;
+			}
+
+			.topbar {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 40px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 0 16px;
+				border-bottom: 1px solid #2a2f3a;
+				font-family: 'Press Start 2P', monospace;
+				font-size: 10px;
+				color: #8a93a6;
+			}
+
+			.topbar a {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 6px 8px;
+				margin-left: -8px;
+				border-radius: 4px;
+				color: #d0f4f7;
+				text-decoration: none;
+			}
+
+			.topbar a:hover {
+				background-color: #1f2430;
+				color: #ffffff;
+			}
+
+			.topbar a:focus-visible {
+				outline: 2px solid #f2a33a;
+				outline-offset: 2px;
+			}
+
+			.topbar svg {
+				width: 12px;
+				height: 12px;
+			}
+
+			@media (max-width: 420px) {
+				.topbar span.title {
+					display: none;
+				}
 			}
 
 			canvas {
@@ -33,36 +90,13 @@
 	</head>
 
 	<body>
-		<!-- <ol style="color: white">
-			<li>
-				Read the
-				<a
-					href="https://vikramsinghmtl.github.io/420-5P6-Game-Programming/project/requirements"
-					>project requirements</a
-				>.
-			</li>
-			<li>
-				Replace the sample proposal in this repo with the one for your
-				game idea.
-			</li>
-			<li>Get the proposal greenlit by Vik.</li>
-			<li>
-				Place any assets in <code>assets/</code> and remember to update
-				<code>src/config.json</code>.
-			</li>
-			<li>
-				Decide on a height and width inside <code>src/globals.js</code>.
-				The height and width will most likely be determined based on the
-				size of the assets you find.
-			</li>
-			<li>
-				Start building the individual components of your game,
-				constantly referring to the proposal you wrote to keep yourself
-				on track.
-			</li>
-			<li>Delete this list from <code>index.html</code>.</li>
-			<li>Good luck, you got this!</li>
-		</ol> -->
+		<nav class="topbar" aria-label="Site">
+			<a href="https://gregguu.github.io/projects/space-raider-xd/">
+				<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+				Back to portfolio
+			</a>
+			<span class="title">Space Raider XD</span>
+		</nav>
 		<script type="module" src="./src/main.js"></script>
 	</body>
 </html>
